@@ -5,9 +5,9 @@
 <p align="center">
   <a href="https://github.com/halilozel1903/compose-tv-player/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/compose-tv-player/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://jitpack.io/#halilozel1903/compose-tv-player"><img src="https://jitpack.io/v/halilozel1903/compose-tv-player.svg" alt="JitPack"></a>
-  <img src="https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.4">
+  <img src="https://img.shields.io/badge/Kotlin-2.5-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.5">
   <img src="https://img.shields.io/badge/Compose%20for%20TV-tv--material%201.1-4285F4?logo=jetpackcompose&logoColor=white" alt="Compose for TV">
-  <img src="https://img.shields.io/badge/Media3-1.8-FF6F00?logo=android&logoColor=white" alt="Media3 1.8">
+  <img src="https://img.shields.io/badge/Media3-1.11-FF6F00?logo=android&logoColor=white" alt="Media3 1.11">
   <img src="https://img.shields.io/badge/minSdk-24-3DDC84?logo=android&logoColor=white" alt="minSdk 24">
   <img src="https://img.shields.io/badge/platform-Android%20TV-3DDC84?logo=androidtv&logoColor=white" alt="Android TV">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
@@ -69,14 +69,14 @@ Then the dependency, plus the Media3 player you use:
 
 ```kotlin
 dependencies {
-    implementation("com.github.halilozel1903.compose-tv-player:compose-tv-player:1.0.0")
-    implementation("androidx.media3:media3-exoplayer:1.8.0")
+    implementation("com.github.halilozel1903.compose-tv-player:compose-tv-player:1.1.0")
+    implementation("androidx.media3:media3-exoplayer:1.11.2")
     // Pure Kotlin timing, chapter, skip and track menu logic only (for JVM/KMP modules):
-    // implementation("com.github.halilozel1903.compose-tv-player:compose-tv-player-core:1.0.0")
+    // implementation("com.github.halilozel1903.compose-tv-player:compose-tv-player-core:1.1.0")
 }
 ```
 
-The library brings `androidx.tv:tv-material` 1.1.0 and `androidx.media3:media3-common` 1.8.0 as `api` dependencies and `media3-ui` for `PlayerView`. Your app's manifest should declare it runs on TV:
+The library brings `androidx.tv:tv-material` 1.1.0 and `androidx.media3:media3-common` 1.11.2 as `api` dependencies and `media3-ui` for `PlayerView`. Your app's manifest should declare it runs on TV:
 
 ```xml
 <uses-feature android:name="android.software.leanback" android:required="false" />
@@ -257,9 +257,20 @@ adb shell am start -n io.github.halilozel1903.tvplayer.sample/.MainActivity --es
 | `tvplayer` | Compose for TV and Media3: `TvPlayer`, `TvPlayerControls`, `TvSeekBar`, `SeekPreviewBubble`, `SkipButton`, `TrackSelectionPanel`, `TvPlayerState`, `PlayerEngine`. Published as `compose-tv-player` |
 | `sample` | An Android TV player with generated frames and screenshot scenes |
 
+## Requirements
+
+- Android with `minSdk` 24 or higher
+- `compileSdk` 37.1 or higher (Compose BOM 2026.12 asks for it)
+- For the pure Kotlin module: any JVM or Android project on Java 17
+- To build this repository: JDK 17 or newer and Android SDK 37.2; the Gradle wrapper downloads the rest
+
 ## Tech stack
 
-Kotlin 2.4 · AGP 9.4 with built-in Kotlin · Gradle 9.6 · Jetpack Compose (BOM 2026.09) · Compose for TV (`androidx.tv:tv-material` 1.1.0) · AndroidX Media3 1.8 (ExoPlayer, `PlayerView`) · GitHub Actions with an Android TV emulator
+Kotlin 2.5 · AGP 9.5 with built-in Kotlin · Gradle 9.9 · Jetpack Compose (BOM 2026.12) · Compose for TV (`androidx.tv:tv-material` 1.1.0) · AndroidX Media3 1.11 (ExoPlayer, `PlayerView`) · GitHub Actions with an Android TV emulator
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `./gradlew test` before opening a PR.
 
 ## License
 
